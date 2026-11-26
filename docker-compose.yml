@@ -1,0 +1,21 @@
+name: rune-wars-online
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: runewars
+      POSTGRES_PASSWORD: runewars
+      POSTGRES_DB: runewars
+    ports:
+      - "5432:5432"
+    volumes:
+      - runewars_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U runewars -d runewars"]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  runewars_postgres:

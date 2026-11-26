@@ -1,0 +1,28 @@
+{
+  "name": "@rune-wars/api",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "prisma generate && tsx watch src/index.ts",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma generate && prisma migrate deploy",
+    "db:studio": "prisma studio",
+    "test": "tsx --test src/modules/lobby/lobby.service.test.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.1.0",
+    "@prisma/client": "^6.19.0",
+    "@rune-wars/shared": "*",
+    "ably": "^2.15.0",
+    "dotenv": "^17.2.3",
+    "fastify": "^5.6.2",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.25",
+    "prisma": "^6.19.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}

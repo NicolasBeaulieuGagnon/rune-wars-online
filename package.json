@@ -1,0 +1,24 @@
+{
+  "name": "rune-wars-online",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w @rune-wars/api\" \"npm run dev -w @rune-wars/web\"",
+    "test": "npm run test -w @rune-wars/shared && npm run test -w @rune-wars/api",
+    "typecheck": "tsc -p packages/shared --noEmit && tsc -p packages/api --noEmit && tsc -p packages/web --noEmit",
+    "db:up": "docker compose up -d",
+    "db:migrate": "npm run db:migrate -w @rune-wars/api",
+    "db:studio": "npm run db:studio -w @rune-wars/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.3"
+  }
+}
