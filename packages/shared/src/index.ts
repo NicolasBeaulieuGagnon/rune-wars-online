@@ -4,6 +4,9 @@ export {
   cellsWithin,
   chebyshevDistance,
   isOnBoard,
+  isOrthogonalAdjacent,
+  manhattanDistance,
+  orthogonalNeighbors,
 } from "./rules/board-rules.ts";
 export type { BoardCell } from "./rules/board-rules.ts";
 export {
@@ -21,6 +24,30 @@ export {
   normalizeLobbyCode,
 } from "./rules/lobby-rules.ts";
 export {
+  ACTIONS_PER_TURN,
+  CORNER_SPAWNS,
+  CROWN,
+  MATCH_UPDATED_EVENT,
+  MIN_MATCH_PLAYERS,
+  STARTING_HP,
+  MatchRulesError,
+  applyMatchAction,
+  canStartMatch,
+  createMatchState,
+  isAlive,
+  isOnCrown,
+  listLegalActions,
+  matchChannel,
+} from "./rules/match-rules.ts";
+export type {
+  MatchAction as MatchRulesAction,
+  MatchFighter as MatchRulesFighter,
+  MatchPlayerSeed,
+  MatchState as MatchRulesState,
+  MatchStatus,
+} from "./rules/match-rules.ts";
+export {
+  boardCellSchema,
   browserSessionSchema,
   codeParamsSchema,
   createLobbyBodySchema,
@@ -32,7 +59,15 @@ export {
   lobbyPlayerSchema,
   lobbySchema,
   lobbySessionSchema,
+  lobbyStatusSchema,
   lobbyUpdatedEventSchema,
+  matchActionSchema,
+  matchFighterSchema,
+  matchSchema,
+  matchStateSchema,
+  matchUpdatedEventSchema,
+  startMatchBodySchema,
+  submitMatchActionBodySchema,
 } from "./schemas.ts";
 export type {
   BrowserSession,
@@ -44,4 +79,11 @@ export type {
   LobbyPlayer,
   LobbySession,
   LobbyUpdatedEvent,
+  Match,
+  MatchAction,
+  MatchFighter,
+  MatchState,
+  MatchUpdatedEvent,
+  StartMatchBody,
+  SubmitMatchActionBody,
 } from "./schemas.ts";

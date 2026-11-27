@@ -12,6 +12,7 @@ import type { ZodError } from "zod";
 import {
   DisplayNameTakenError,
   LobbyFullError,
+  LobbyMatchInProgressError,
   LobbyNotFoundError,
   PlayerNotSeatedError,
 } from "./lobby.errors.ts";
@@ -102,7 +103,11 @@ function sendLobbyError(reply: FastifyReply, error: unknown): boolean {
     void reply.code(404).send({ error: error.message });
     return true;
   }
-  if (error instanceof LobbyFullError || error instanceof DisplayNameTakenError) {
+  if (
+    error instanceof LobbyFullError ||
+    error instanceof DisplayNameTakenError ||
+    error instanceof LobbyMatchInProgressError
+  ) {
     void reply.code(409).send({ error: error.message });
     return true;
   }

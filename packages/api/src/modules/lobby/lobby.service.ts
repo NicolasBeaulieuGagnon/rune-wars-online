@@ -13,6 +13,7 @@ import {
   DisplayNameTakenError,
   LobbyCodeTakenError,
   LobbyFullError,
+  LobbyMatchInProgressError,
   LobbyNotFoundError,
   PlayerNotSeatedError,
 } from "./lobby.errors.ts";
@@ -93,9 +94,10 @@ export class LobbyService {
 
   async joinLobby(rawCode: string, displayName: string): Promise<LobbySession> {
     const code = normalizeLobbyCode(rawCode);
-    const joined = await this.repository.addPlayer(code, displayName, (lobby) =>
-      chooseSeat(lobby, displayName),
-    );
+    const joined = await this.repository.addPlayer(code, displayName, (lobby) => {
+      if (lobby.status !== "waiting") throw new LobbyMatchInProgressError();
+      return chooseSeat(lobby, displayName);
+    });
     await this.publish(joined.lobby);
     return joined;
   }
@@ -105,6 +107,7 @@ export class LobbyService {
       if (!lobby.players.some((player) => player.id === playerId)) {
         throw new PlayerNotSeatedError();
       }
+      if (lobby.status !== "waiting") throw new LobbyMatchInProgressError();
       return closesLobby(lobby.players.length) ? "close" : "keep";
     });
     if (!result.closed) await this.publish(result.lobby);

@@ -1,10 +1,10 @@
 # Rune Wars Online
 
-Browser-based four-player tactics. This slice creates a lobby, joins it by code, and updates the seat list.
+Browser-based four-player tactics. This slice covers the lobby and the first playable Crossroads Arena match.
 
-Writes go to PostgreSQL. After a successful write the API publishes `{ version }` on the Ably channel `lobby:{code}`. Subscribed browsers refetch the lobby. The Ably root key stays on the server. Clients get a subscribe-only token for that one channel.
+Writes go to PostgreSQL. After a successful write the API publishes `{ version }` on Ably (`lobby:{code}` or `match:{code}`). Subscribed browsers refetch. The Ably root key stays on the server. Clients get a subscribe-only token for that one channel.
 
-Combat, drafting, and matchmaking are left for later.
+Cards, classes, bots, and multi-round scoring are left for later.
 
 ## Setup
 
@@ -23,12 +23,20 @@ npm run db:migrate
 npm run dev
 ```
 
-Open http://localhost:5173 in two tabs. Create a lobby in the first. Join with the code in the second. The first tab's seat list updates when the publish arrives.
+Open http://localhost:5173 in up to four tabs. Create a lobby in the first. Join with the code in the others. The host starts the match when at least two fighters are seated.
 
-`npm test` runs the pure rules and the in-memory lobby service.
+`npm test` runs the pure rules and the in-memory lobby/match services.
+
+## Crossroads Arena
+
+- 7×7 board, corner spawns, 6 HP, center Crown
+- Two actions per turn: move, push, attack, or end early
+- Claim the Crown by starting a turn on it; hold it through your next turn start to win
+- Last fighter standing also wins
+- Server validates every action, saves state + version in one transaction, then publishes
 
 ## Layout
 
-- `packages/web` — React menus and cards, Phaser board placeholder
-- `packages/api` — Fastify controllers, lobby service, Prisma repository
+- `packages/web` — React menus, match controls, Phaser board
+- `packages/api` — Fastify controllers, lobby/match services, Prisma repositories
 - `packages/shared` — Zod schemas, inferred types, and dependency-free rules

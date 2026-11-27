@@ -8,7 +8,7 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma generate && prisma migrate deploy",
     "db:studio": "prisma studio",
-    "test": "tsx --test src/modules/lobby/lobby.service.test.ts"
+    "test": "tsx --test src/modules/lobby/lobby.service.test.ts src/modules/match/match.service.test.ts"
   },
   "dependencies": {
     "@fastify/cors": "^11.1.0",

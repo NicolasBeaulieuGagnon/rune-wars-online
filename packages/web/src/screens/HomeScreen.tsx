@@ -39,7 +39,9 @@ export function HomeScreen({ onJoined }: HomeScreenProps) {
       <section className="hero">
         <p className="kicker">Four seats, one table</p>
         <h1>Rune Wars Online</h1>
-        <p className="lede">Create a lobby or join with a code. Seats update when another player arrives.</p>
+        <p className="lede">
+          Create a lobby or join with a code. When four seats fill, the host starts Crossroads Arena.
+        </p>
       </section>
 
       <div className="panel">

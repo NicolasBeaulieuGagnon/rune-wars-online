@@ -2,9 +2,12 @@ import {
   leaveLobbyResultSchema,
   lobbySchema,
   lobbySessionSchema,
+  matchSchema,
   type LeaveLobbyResult,
   type Lobby,
   type LobbySession,
+  type Match,
+  type MatchAction,
 } from "@rune-wars/shared";
 
 export class ApiError extends Error {
@@ -39,6 +42,28 @@ export function leaveLobby(code: string, playerId: string): Promise<LeaveLobbyRe
   return request(`/api/lobbies/${encodeURIComponent(code)}/leave`, leaveLobbyResultSchema, {
     method: "POST",
     body: JSON.stringify({ playerId }),
+  });
+}
+
+export function startMatch(code: string, playerId: string): Promise<Match> {
+  return request(`/api/lobbies/${encodeURIComponent(code)}/start`, matchSchema, {
+    method: "POST",
+    body: JSON.stringify({ playerId }),
+  });
+}
+
+export function getMatch(code: string): Promise<Match> {
+  return request(`/api/lobbies/${encodeURIComponent(code)}/match`, matchSchema);
+}
+
+export function submitMatchAction(
+  code: string,
+  playerId: string,
+  action: MatchAction,
+): Promise<Match> {
+  return request(`/api/lobbies/${encodeURIComponent(code)}/match/actions`, matchSchema, {
+    method: "POST",
+    body: JSON.stringify({ playerId, action }),
   });
 }
 

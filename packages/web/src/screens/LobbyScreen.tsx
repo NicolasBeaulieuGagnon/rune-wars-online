@@ -1,6 +1,6 @@
 import type { Lobby } from "@rune-wars/shared";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ApiError, getLobby, leaveLobby } from "../api.ts";
+import { ApiError, getLobby, leaveLobby, startMatch } from "../api.ts";
 import { BoardPlaceholder } from "../board/BoardPlaceholder.tsx";
 import { CardRow } from "../cards/CardRow.tsx";
 import { useLobbyChannel } from "../lobby/useLobbyChannel.ts";
@@ -9,17 +9,21 @@ interface LobbyScreenProps {
   code: string;
   playerId: string;
   onLeave: () => void;
+  onMatchStarted: () => void;
 }
 
-export function LobbyScreen({ code, playerId, onLeave }: LobbyScreenProps) {
+export function LobbyScreen({ code, playerId, onLeave, onMatchStarted }: LobbyScreenProps) {
   const [lobby, setLobby] = useState<Lobby | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const [starting, setStarting] = useState(false);
   const versionRef = useRef(0);
   const requestRef = useRef(0);
   const onLeaveRef = useRef(onLeave);
+  const onMatchStartedRef = useRef(onMatchStarted);
   onLeaveRef.current = onLeave;
+  onMatchStartedRef.current = onMatchStarted;
 
   const load = useCallback(async () => {
     const requestId = requestRef.current + 1;
@@ -35,6 +39,9 @@ export function LobbyScreen({ code, playerId, onLeave }: LobbyScreenProps) {
       versionRef.current = next.version;
       setLobby(next);
       setError(null);
+      if (next.status === "in_match") {
+        onMatchStartedRef.current();
+      }
     } catch (caught) {
       if (requestId !== requestRef.current) return;
       if (caught instanceof ApiError && caught.status === 404) {
@@ -71,6 +78,18 @@ export function LobbyScreen({ code, playerId, onLeave }: LobbyScreenProps) {
     }
   }
 
+  async function beginMatch() {
+    setStarting(true);
+    setError(null);
+    try {
+      await startMatch(code, playerId);
+      onMatchStarted();
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Could not start the match");
+      setStarting(false);
+    }
+  }
+
   async function copyCode() {
     try {
       await navigator.clipboard.writeText(code);
@@ -82,6 +101,9 @@ export function LobbyScreen({ code, playerId, onLeave }: LobbyScreenProps) {
 
   const seated = lobby?.players.length ?? 0;
   const maxPlayers = lobby?.maxPlayers ?? 4;
+  const host = lobby?.players.find((player) => player.seat === 0);
+  const isHost = host?.id === playerId;
+  const canStart = isHost && seated >= 2 && lobby?.status === "waiting";
 
   return (
     <main className="shell lobby-shell">
@@ -96,6 +118,16 @@ export function LobbyScreen({ code, playerId, onLeave }: LobbyScreenProps) {
           <button type="button" className="secondary" onClick={() => void copyCode()}>
             {copied ? "Copied" : "Copy code"}
           </button>
+          {isHost ? (
+            <button
+              type="button"
+              data-testid="start-match"
+              disabled={!canStart || starting}
+              onClick={() => void beginMatch()}
+            >
+              {starting ? "Starting…" : "Start match"}
+            </button>
+          ) : null}
           <button type="button" className="ghost" data-testid="leave-lobby" disabled={leaving} onClick={() => void leaveTable()}>
             {leaving ? "Leaving…" : "Back to menu"}
           </button>
@@ -132,6 +164,13 @@ export function LobbyScreen({ code, playerId, onLeave }: LobbyScreenProps) {
               );
             })}
           </ol>
+          <p className="hint">
+            {isHost
+              ? seated < 2
+                ? "Need at least two fighters to start Crossroads Arena"
+                : "Start when the table is ready"
+              : "Waiting for the host to start"}
+          </p>
           <p className="hint">Version {lobby?.version ?? "…"}</p>
         </aside>
       </div>

@@ -3,9 +3,13 @@ import { useEffect, useState } from "react";
 import { getLobby } from "./api.ts";
 import { HomeScreen } from "./screens/HomeScreen.tsx";
 import { LobbyScreen } from "./screens/LobbyScreen.tsx";
+import { MatchScreen } from "./screens/MatchScreen.tsx";
 import { clearSession, loadSession, saveSession } from "./session.ts";
 
-type Route = { name: "home" } | { name: "lobby"; code: string; playerId: string };
+type Route =
+  | { name: "home" }
+  | { name: "lobby"; code: string; playerId: string }
+  | { name: "match"; code: string; playerId: string };
 
 export function App() {
   const [route, setRoute] = useState<Route>({ name: "home" });
@@ -25,6 +29,10 @@ export function App() {
         const stillSeated = lobby.players.some((player) => player.id === session.playerId);
         if (!stillSeated) {
           clearSession();
+          return;
+        }
+        if (lobby.status === "in_match") {
+          setRoute({ name: "match", code: session.code, playerId: session.playerId });
           return;
         }
         setRoute({ name: "lobby", code: session.code, playerId: session.playerId });
@@ -47,6 +55,10 @@ export function App() {
       playerId: session.player.id,
       displayName: session.player.displayName,
     });
+    if (session.lobby.status === "in_match") {
+      setRoute({ name: "match", code: session.lobby.code, playerId: session.player.id });
+      return;
+    }
     setRoute({ name: "lobby", code: session.lobby.code, playerId: session.player.id });
   }
 
@@ -58,6 +70,10 @@ export function App() {
     );
   }
 
+  if (route.name === "match") {
+    return <MatchScreen code={route.code} playerId={route.playerId} />;
+  }
+
   if (route.name === "lobby") {
     return (
       <LobbyScreen
@@ -66,6 +82,9 @@ export function App() {
         onLeave={() => {
           clearSession();
           setRoute({ name: "home" });
+        }}
+        onMatchStarted={() => {
+          setRoute({ name: "match", code: route.code, playerId: route.playerId });
         }}
       />
     );

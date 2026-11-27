@@ -40,7 +40,7 @@ class BoardScene extends Phaser.Scene {
     }
 
     this.add
-      .text(VIEW_WIDTH / 2, originY + gridHeight + 14, "Pieces arrive with the combat slice", {
+      .text(VIEW_WIDTH / 2, originY + gridHeight + 14, "Host starts Crossroads Arena from the seats panel", {
         fontFamily: "Georgia, serif",
         fontSize: "14px",
         color: "#b5a694",

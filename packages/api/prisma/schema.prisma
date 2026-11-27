@@ -9,6 +9,7 @@ datasource db {
 
 enum LobbyStatus {
   waiting
+  in_match
 }
 
 model Lobby {
@@ -20,6 +21,7 @@ model Lobby {
   createdAt  DateTime    @default(now())
   updatedAt  DateTime    @updatedAt
   players    Player[]
+  match      Match?
 }
 
 model Player {
@@ -33,4 +35,14 @@ model Player {
   @@unique([lobbyId, seat])
   @@unique([lobbyId, displayName])
   @@index([lobbyId])
+}
+
+model Match {
+  id        String   @id @default(cuid())
+  lobbyId   String   @unique
+  lobby     Lobby    @relation(fields: [lobbyId], references: [id], onDelete: Cascade)
+  version   Int      @default(1)
+  state     Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

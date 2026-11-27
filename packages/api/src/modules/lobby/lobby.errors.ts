@@ -32,3 +32,10 @@ export class LobbyCodeTakenError extends Error {
     this.name = "LobbyCodeTakenError";
   }
 }
+
+export class LobbyMatchInProgressError extends Error {
+  constructor() {
+    super("The match has already started");
+    this.name = "LobbyMatchInProgressError";
+  }
+}
