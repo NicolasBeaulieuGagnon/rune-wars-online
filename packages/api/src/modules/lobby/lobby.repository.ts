@@ -1,5 +1,11 @@
 import { Prisma, type PrismaClient } from "@prisma/client";
-import type { Lobby, LobbySession } from "@rune-wars/shared";
+import {
+  botStyleFromPlayerId,
+  isCharacterId,
+  type CharacterId,
+  type Lobby,
+  type LobbySession,
+} from "@rune-wars/shared";
 import {
   DisplayNameTakenError,
   LobbyCodeTakenError,
@@ -78,6 +84,8 @@ export class PrismaLobbyRepository implements LobbyRepository {
             id: player.id,
             displayName: player.displayName,
             seat: player.seat,
+            lockedIn: player.lockedIn,
+            characterId: readCharacterId(player.characterId),
           },
         };
       });
@@ -120,6 +128,67 @@ export class PrismaLobbyRepository implements LobbyRepository {
       return { closed: false, lobby: toLobby(updated) };
     });
   }
+
+  async setLockedIn(code: string, playerId: string): Promise<Lobby> {
+    return this.prisma.$transaction(async (tx) => {
+      const locked = await tx.$queryRaw<Array<{ id: string }>>(
+        Prisma.sql`SELECT "id" FROM "Lobby" WHERE "code" = ${code} FOR UPDATE`,
+      );
+      const lobbyId = locked[0]?.id;
+      if (!lobbyId) throw new LobbyNotFoundError();
+
+      const current = await tx.lobby.findUniqueOrThrow({
+        where: { id: lobbyId },
+        include: lobbyInclude,
+      });
+      const lobby = toLobby(current);
+      const player = lobby.players.find((candidate) => candidate.id === playerId);
+      if (!player) throw new PlayerNotSeatedError();
+      if (lobby.status !== "waiting" || player.lockedIn) return lobby;
+
+      await tx.player.update({
+        where: { id: playerId },
+        data: { lockedIn: true },
+      });
+      const updated = await tx.lobby.update({
+        where: { id: lobbyId },
+        data: { version: { increment: 1 } },
+        include: lobbyInclude,
+      });
+      return toLobby(updated);
+    });
+  }
+
+  async setCharacterId(code: string, playerId: string, characterId: CharacterId): Promise<Lobby> {
+    return this.prisma.$transaction(async (tx) => {
+      const locked = await tx.$queryRaw<Array<{ id: string }>>(
+        Prisma.sql`SELECT "id" FROM "Lobby" WHERE "code" = ${code} FOR UPDATE`,
+      );
+      const lobbyId = locked[0]?.id;
+      if (!lobbyId) throw new LobbyNotFoundError();
+
+      const current = await tx.lobby.findUniqueOrThrow({
+        where: { id: lobbyId },
+        include: lobbyInclude,
+      });
+      const lobby = toLobby(current);
+      const player = lobby.players.find((candidate) => candidate.id === playerId);
+      if (!player) throw new PlayerNotSeatedError();
+      if (lobby.status !== "waiting" || player.lockedIn) return lobby;
+      if (player.characterId === characterId) return lobby;
+
+      await tx.player.update({
+        where: { id: playerId },
+        data: { characterId },
+      });
+      const updated = await tx.lobby.update({
+        where: { id: lobbyId },
+        data: { version: { increment: 1 } },
+        include: lobbyInclude,
+      });
+      return toLobby(updated);
+    });
+  }
 }
 
 function toSession(row: LobbyRow): LobbySession {
@@ -140,8 +209,15 @@ function toLobby(row: LobbyRow): Lobby {
       id: player.id,
       displayName: player.displayName,
       seat: player.seat,
+      lockedIn: player.lockedIn,
+      characterId: readCharacterId(player.characterId),
+      botStyle: botStyleFromPlayerId(player.id),
     })),
   };
+}
+
+function readCharacterId(value: string | null | undefined): CharacterId {
+  return value && isCharacterId(value) ? value : "farmer";
 }
 
 function isCodeCollision(error: unknown): boolean {

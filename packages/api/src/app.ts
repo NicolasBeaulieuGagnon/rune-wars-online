@@ -41,7 +41,7 @@ export async function buildApp(env: Env = loadEnv()) {
   );
 
   app.get("/api/health", async () => ({ ok: true }));
-  registerLobbyRoutes(app, lobbyService);
+  registerLobbyRoutes(app, lobbyService, matchService);
   registerMatchRoutes(app, matchService);
 
   return app;

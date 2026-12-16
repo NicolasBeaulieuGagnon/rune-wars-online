@@ -1,5 +1,6 @@
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
 datasource db {
@@ -30,6 +31,8 @@ model Player {
   lobby       Lobby    @relation(fields: [lobbyId], references: [id], onDelete: Cascade)
   displayName String
   seat        Int
+  lockedIn    Boolean  @default(false)
+  characterId String   @default("farmer")
   createdAt   DateTime @default(now())
 
   @@unique([lobbyId, seat])

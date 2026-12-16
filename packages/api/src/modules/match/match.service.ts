@@ -1,15 +1,22 @@
 import { randomInt } from "node:crypto";
 import {
   MatchRulesError,
-  applyMatchAction,
+  allPlayersLocked,
   canStartMatch,
   createMatchState,
+  lockPlayerPlan,
   matchStateSchema,
+  maybeResolveRound,
   normalizeLobbyCode,
+  savePlayerPlan,
+  seatBots,
+  toClientMatchState,
+  type BotStyle,
   type Lobby,
   type Match,
-  type MatchAction,
+  type MatchClientState,
   type MatchState,
+  type PlannedAction,
 } from "@rune-wars/shared";
 import { LobbyNotFoundError } from "../lobby/lobby.errors.ts";
 import {
@@ -29,16 +36,35 @@ export interface MatchRecord {
   state: MatchState;
 }
 
+export interface SeatedBot {
+  id: string;
+  displayName: string;
+  seat: number;
+  botStyle: BotStyle;
+}
+
 export interface MatchRepository {
   findByLobbyCode(code: string): Promise<MatchRecord | null>;
   startMatch(
     code: string,
-    decide: (lobby: Lobby) => MatchState,
+    decide: (lobby: Lobby) => { state: MatchState; bots: SeatedBot[] },
   ): Promise<{ lobby: Lobby; match: MatchRecord }>;
-  saveAction(
+  /**
+   * Apply a mutation inside a transaction. Return the same state object to skip
+   * the write (used so all-ready and timeout resolve races commit exactly once).
+   */
+  mutate(
     code: string,
     apply: (current: MatchRecord) => MatchState,
-  ): Promise<MatchRecord>;
+  ): Promise<{ match: MatchRecord; changed: boolean }>;
+  /** Drop a finished match and reopen the table for lock-in. */
+  returnToLobby(code: string, playerId: string): Promise<Lobby>;
+  /** Replace a finished match with a new one for the same humans. */
+  rematch(
+    code: string,
+    playerId: string,
+    decide: (lobby: Lobby) => { state: MatchState; bots: SeatedBot[] },
+  ): Promise<{ lobby: Lobby; match: MatchRecord }>;
 }
 
 export interface RealtimeTokenRequest {
@@ -69,6 +95,8 @@ export interface Log {
 }
 
 export class MatchService {
+  private readonly timers = new Map<string, NodeJS.Timeout>();
+
   constructor(
     private readonly repository: MatchRepository,
     private readonly lobbies: LobbyReader,
@@ -90,33 +118,65 @@ export class MatchService {
       if (!canStartMatch(lobby.players.length, host.id, playerId)) {
         throw new NotEnoughPlayersError();
       }
-      return createMatchState(
-        lobby.players.map((player) => ({
-          id: player.id,
-          displayName: player.displayName,
-          seat: player.seat,
-        })),
-        (upperBound) => randomInt(upperBound),
-      );
+      return openingRoster(lobby);
     });
 
     await this.publishLobby(started.lobby);
     await this.publishMatch(started.match);
-    return toMatch(started.match);
+    this.scheduleDeadline(started.match);
+    return toMatch(started.match, playerId);
   }
 
-  async getMatch(rawCode: string): Promise<Match> {
-    const match = await this.repository.findByLobbyCode(normalizeLobbyCode(rawCode));
-    if (!match) throw new MatchNotFoundError();
-    return toMatch(match);
-  }
-
-  async submitAction(rawCode: string, playerId: string, action: MatchAction): Promise<Match> {
+  /**
+   * Open the arena when every connected player has locked in.
+   * A player who is still choosing, or a start that already landed, leaves the lobby waiting.
+   */
+  async startWhenReady(rawCode: string): Promise<void> {
     const code = normalizeLobbyCode(rawCode);
     try {
-      const updated = await this.repository.saveAction(code, (current) => {
+      const started = await this.repository.startMatch(code, (lobby) => {
+        if (lobby.status !== "waiting") throw new LobbyNotWaitingError();
+        if (!allPlayersLocked(lobby.players)) throw new PlayersStillChoosingError();
+        return openingRoster(lobby);
+      });
+      await this.publishLobby(started.lobby);
+      await this.publishMatch(started.match);
+      this.scheduleDeadline(started.match);
+    } catch (error) {
+      if (
+        error instanceof PlayersStillChoosingError ||
+        error instanceof MatchAlreadyStartedError ||
+        error instanceof LobbyNotWaitingError
+      ) {
+        return;
+      }
+      throw error;
+    }
+  }
+
+  async getMatch(rawCode: string, playerId: string): Promise<Match> {
+    const code = normalizeLobbyCode(rawCode);
+    const resolved = await this.resolveIfDue(code);
+    if (resolved) return toMatch(resolved, playerId);
+
+    const match = await this.repository.findByLobbyCode(code);
+    if (!match) throw new MatchNotFoundError();
+    this.scheduleDeadline(match);
+    return toMatch(match, playerId);
+  }
+
+  async savePlan(
+    rawCode: string,
+    playerId: string,
+    patch: { beat1?: PlannedAction | null; beat2?: PlannedAction | null },
+  ): Promise<Match> {
+    const code = normalizeLobbyCode(rawCode);
+    try {
+      const { match, changed } = await this.repository.mutate(code, (current) => {
+        const due = maybeResolveRound(current.state, Date.now());
+        if (due !== current.state) return due;
         try {
-          return applyMatchAction(current.state, playerId, action);
+          return savePlayerPlan(current.state, playerId, patch);
         } catch (error) {
           if (error instanceof MatchRulesError) {
             throw new IllegalMatchActionError(error.message);
@@ -124,14 +184,64 @@ export class MatchService {
           throw error;
         }
       });
-      await this.publishMatch(updated);
-      return toMatch(updated);
+      if (changed) {
+        await this.publishMatch(match);
+        this.scheduleDeadline(match);
+      }
+      return toMatch(match, playerId);
     } catch (error) {
       if (error instanceof MatchRulesError) {
         throw new IllegalMatchActionError(error.message);
       }
       throw error;
     }
+  }
+
+  async lockPlan(rawCode: string, playerId: string): Promise<Match> {
+    const code = normalizeLobbyCode(rawCode);
+    try {
+      const { match, changed } = await this.repository.mutate(code, (current) => {
+        const due = maybeResolveRound(current.state, Date.now());
+        if (due !== current.state) return due;
+        try {
+          const locked = lockPlayerPlan(current.state, playerId);
+          return maybeResolveRound(locked, Date.now());
+        } catch (error) {
+          if (error instanceof MatchRulesError) {
+            throw new IllegalMatchActionError(error.message);
+          }
+          throw error;
+        }
+      });
+      if (changed) {
+        await this.publishMatch(match);
+        this.scheduleDeadline(match);
+      }
+      return toMatch(match, playerId);
+    } catch (error) {
+      if (error instanceof MatchRulesError) {
+        throw new IllegalMatchActionError(error.message);
+      }
+      throw error;
+    }
+  }
+
+  async returnToLobby(rawCode: string, playerId: string): Promise<Lobby> {
+    const code = normalizeLobbyCode(rawCode);
+    const lobby = await this.repository.returnToLobby(code, playerId);
+    this.clearDeadline(code);
+    await this.publishLobby(lobby);
+    return lobby;
+  }
+
+  async rematch(rawCode: string, playerId: string): Promise<Match> {
+    const code = normalizeLobbyCode(rawCode);
+    const started = await this.repository.rematch(code, playerId, openingRoster);
+    this.clearDeadline(code);
+    await this.publishLobby(started.lobby);
+    await this.publishMatch(started.match);
+    this.scheduleDeadline(started.match);
+    return toMatch(started.match, playerId);
   }
 
   async issueSubscribeToken(rawCode: string): Promise<RealtimeTokenRequest> {
@@ -141,6 +251,54 @@ export class MatchService {
     const match = await this.repository.findByLobbyCode(code);
     if (!match) throw new MatchNotFoundError();
     return this.matchEvents.createSubscribeToken(code);
+  }
+
+  /** Clears timers — useful for tests. */
+  dispose(): void {
+    for (const timer of this.timers.values()) clearTimeout(timer);
+    this.timers.clear();
+  }
+
+  private clearDeadline(code: string): void {
+    const existing = this.timers.get(code);
+    if (existing) clearTimeout(existing);
+    this.timers.delete(code);
+  }
+
+  private async resolveIfDue(code: string): Promise<MatchRecord | null> {
+    const { match, changed } = await this.repository.mutate(code, (current) =>
+      maybeResolveRound(current.state, Date.now()),
+    );
+    if (changed) {
+      await this.publishMatch(match);
+      this.scheduleDeadline(match);
+      return match;
+    }
+    return null;
+  }
+
+  private scheduleDeadline(match: MatchRecord): void {
+    const existing = this.timers.get(match.lobbyCode);
+    if (existing) clearTimeout(existing);
+    this.timers.delete(match.lobbyCode);
+
+    if (match.state.status !== "active" || match.state.phase !== "planning") return;
+    if (!match.state.planningDeadlineAt) return;
+
+    const deadlineMs = Date.parse(match.state.planningDeadlineAt);
+    if (!Number.isFinite(deadlineMs)) return;
+
+    const delay = Math.max(0, deadlineMs - Date.now());
+    const code = match.lobbyCode;
+    const timer = setTimeout(() => {
+      this.timers.delete(code);
+      void this.resolveIfDue(code).catch((error) => {
+        this.log.error(error, "Failed to resolve match on planning deadline");
+      });
+    }, delay);
+    // Don't keep the process alive solely for match timers in tests.
+    timer.unref?.();
+    this.timers.set(code, timer);
   }
 
   private async publishMatch(match: MatchRecord): Promise<void> {
@@ -164,11 +322,47 @@ export function parseMatchState(value: unknown): MatchState {
   return matchStateSchema.parse(value);
 }
 
-function toMatch(record: MatchRecord): Match {
+class PlayersStillChoosingError extends Error {
+  constructor() {
+    super("Players are still choosing");
+    this.name = "PlayersStillChoosingError";
+  }
+}
+
+function openingRoster(lobby: Lobby): { state: MatchState; bots: SeatedBot[] } {
+  const roster = seatBots(
+    lobby.code,
+    lobby.players.map((player) => ({
+      id: player.id,
+      displayName: player.displayName,
+      seat: player.seat,
+      characterId: player.characterId ?? "farmer",
+    })),
+    (upperBound) => randomInt(upperBound),
+  );
+  return {
+    state: createMatchState(roster, (upperBound) => randomInt(upperBound)),
+    bots: roster.flatMap((player) =>
+      player.botStyle
+        ? [
+            {
+              id: player.id,
+              displayName: player.displayName,
+              seat: player.seat,
+              botStyle: player.botStyle,
+            },
+          ]
+        : [],
+    ),
+  };
+}
+
+function toMatch(record: MatchRecord, viewerId: string): Match {
+  const state: MatchClientState = toClientMatchState(record.state, viewerId);
   return {
     id: record.id,
     lobbyCode: record.lobbyCode,
     version: record.version,
-    state: record.state,
+    state,
   };
 }

@@ -29,10 +29,12 @@ export function useLobbyChannel(code: string, onVersion: (version: number) => vo
     void channel.subscribe(LOBBY_UPDATED_EVENT, (message) => {
       const parsed = lobbyUpdatedEventSchema.safeParse(message.data);
       if (parsed.success) onVersionRef.current(parsed.data.version);
+    }).catch(() => {
+      // Closing the client rejects the in-flight attach.
     });
 
     return () => {
-      realtime.close();
+      void Promise.resolve(realtime.close()).catch(() => {});
     };
   }, [code]);
 

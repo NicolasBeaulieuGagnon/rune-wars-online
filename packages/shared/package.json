@@ -7,7 +7,7 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "test": "tsx --test src/rules/rules.test.ts"
+    "test": "tsx --test src/rules/rules.test.ts src/rules/bots.test.ts"
   },
   "dependencies": {
     "zod": "^4.3.6"

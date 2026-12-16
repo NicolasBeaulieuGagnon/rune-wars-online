@@ -1,8 +1,11 @@
 import {
   codeParamsSchema,
+  getMatchQuerySchema,
+  lobbySchema,
+  lockPlanBodySchema,
   matchSchema,
+  savePlanBodySchema,
   startMatchBodySchema,
-  submitMatchActionBodySchema,
 } from "@rune-wars/shared";
 import type { FastifyInstance, FastifyReply } from "fastify";
 import type { ZodError } from "zod";
@@ -13,6 +16,7 @@ import {
   MatchAlreadyStartedError,
   MatchNotFoundError,
   MatchPlayerNotSeatedError,
+  MatchStillRunningError,
   NotEnoughPlayersError,
   NotHostError,
 } from "./match.errors.ts";
@@ -36,8 +40,10 @@ export function registerMatchRoutes(app: FastifyInstance, service: MatchService)
   app.get("/api/lobbies/:code/match", async (request, reply) => {
     const params = readBody(reply, codeParamsSchema.safeParse(request.params));
     if (!params) return;
+    const query = readBody(reply, getMatchQuerySchema.safeParse(request.query));
+    if (!query) return;
     try {
-      const match = await service.getMatch(params.code);
+      const match = await service.getMatch(params.code, query.playerId);
       return reply.send(matchSchema.parse(match));
     } catch (error) {
       if (sendMatchError(reply, error)) return;
@@ -45,14 +51,59 @@ export function registerMatchRoutes(app: FastifyInstance, service: MatchService)
     }
   });
 
-  app.post("/api/lobbies/:code/match/actions", async (request, reply) => {
+  app.put("/api/lobbies/:code/match/plan", async (request, reply) => {
     const params = readBody(reply, codeParamsSchema.safeParse(request.params));
     if (!params) return;
-    const body = readBody(reply, submitMatchActionBodySchema.safeParse(request.body));
+    const body = readBody(reply, savePlanBodySchema.safeParse(request.body));
     if (!body) return;
     try {
-      const match = await service.submitAction(params.code, body.playerId, body.action);
+      const match = await service.savePlan(params.code, body.playerId, {
+        beat1: body.beat1,
+        beat2: body.beat2,
+      });
       return reply.send(matchSchema.parse(match));
+    } catch (error) {
+      if (sendMatchError(reply, error)) return;
+      throw error;
+    }
+  });
+
+  app.post("/api/lobbies/:code/match/lock", async (request, reply) => {
+    const params = readBody(reply, codeParamsSchema.safeParse(request.params));
+    if (!params) return;
+    const body = readBody(reply, lockPlanBodySchema.safeParse(request.body));
+    if (!body) return;
+    try {
+      const match = await service.lockPlan(params.code, body.playerId);
+      return reply.send(matchSchema.parse(match));
+    } catch (error) {
+      if (sendMatchError(reply, error)) return;
+      throw error;
+    }
+  });
+
+  app.post("/api/lobbies/:code/return", async (request, reply) => {
+    const params = readBody(reply, codeParamsSchema.safeParse(request.params));
+    if (!params) return;
+    const body = readBody(reply, startMatchBodySchema.safeParse(request.body));
+    if (!body) return;
+    try {
+      const lobby = await service.returnToLobby(params.code, body.playerId);
+      return reply.send(lobbySchema.parse(lobby));
+    } catch (error) {
+      if (sendMatchError(reply, error)) return;
+      throw error;
+    }
+  });
+
+  app.post("/api/lobbies/:code/rematch", async (request, reply) => {
+    const params = readBody(reply, codeParamsSchema.safeParse(request.params));
+    if (!params) return;
+    const body = readBody(reply, startMatchBodySchema.safeParse(request.body));
+    if (!body) return;
+    try {
+      const match = await service.rematch(params.code, body.playerId);
+      return reply.code(201).send(matchSchema.parse(match));
     } catch (error) {
       if (sendMatchError(reply, error)) return;
       throw error;
@@ -102,6 +153,7 @@ function sendMatchError(reply: FastifyReply, error: unknown): boolean {
     error instanceof NotEnoughPlayersError ||
     error instanceof LobbyNotWaitingError ||
     error instanceof MatchAlreadyStartedError ||
+    error instanceof MatchStillRunningError ||
     error instanceof IllegalMatchActionError
   ) {
     void reply.code(409).send({ error: error.message });

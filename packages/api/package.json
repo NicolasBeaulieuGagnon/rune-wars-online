@@ -8,6 +8,7 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma generate && prisma migrate deploy",
     "db:studio": "prisma studio",
+    "vercel-build": "prisma generate && node ../../scripts/vercel-migrate.mjs",
     "test": "tsx --test src/modules/lobby/lobby.service.test.ts src/modules/match/match.service.test.ts"
   },
   "dependencies": {

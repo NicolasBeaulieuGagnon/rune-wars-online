@@ -6,6 +6,7 @@ import {
   generateLobbyCode,
   nextOpenSeat,
   normalizeLobbyCode,
+  type CharacterId,
   type Lobby,
   type LobbySession,
 } from "@rune-wars/shared";
@@ -42,6 +43,8 @@ export interface LobbyRepository {
     playerId: string,
     decide: (lobby: Lobby) => "close" | "keep",
   ): Promise<LeaveLobbyResult>;
+  setLockedIn(code: string, playerId: string): Promise<Lobby>;
+  setCharacterId(code: string, playerId: string, characterId: CharacterId): Promise<Lobby>;
 }
 
 export interface RealtimeTokenRequest {
@@ -112,6 +115,26 @@ export class LobbyService {
     });
     if (!result.closed) await this.publish(result.lobby);
     return result;
+  }
+
+  async lockIn(rawCode: string, playerId: string): Promise<Lobby> {
+    const lobby = await this.repository.setLockedIn(normalizeLobbyCode(rawCode), playerId);
+    await this.publish(lobby);
+    return lobby;
+  }
+
+  async selectCharacter(
+    rawCode: string,
+    playerId: string,
+    characterId: CharacterId,
+  ): Promise<Lobby> {
+    const lobby = await this.repository.setCharacterId(
+      normalizeLobbyCode(rawCode),
+      playerId,
+      characterId,
+    );
+    await this.publish(lobby);
+    return lobby;
   }
 
   async getLobby(rawCode: string): Promise<Lobby> {

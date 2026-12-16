@@ -4,9 +4,10 @@ import { createLobby, joinLobby } from "../api.ts";
 
 interface HomeScreenProps {
   onJoined: (session: LobbySession) => void;
+  onPreviewArena: () => void;
 }
 
-export function HomeScreen({ onJoined }: HomeScreenProps) {
+export function HomeScreen({ onJoined, onPreviewArena }: HomeScreenProps) {
   const [displayName, setDisplayName] = useState("");
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -40,7 +41,7 @@ export function HomeScreen({ onJoined }: HomeScreenProps) {
         <p className="kicker">Four seats, one table</p>
         <h1>Rune Wars Online</h1>
         <p className="lede">
-          Create a lobby or join with a code. When four seats fill, the host starts Crossroads Arena.
+          Create a lobby or join with a code. Lock in on the pedestal — the arena opens once everyone connected has locked in.
         </p>
       </section>
 
@@ -84,6 +85,16 @@ export function HomeScreen({ onJoined }: HomeScreenProps) {
             {error}
           </p>
         ) : null}
+
+        <button
+          type="button"
+          className="secondary"
+          data-testid="preview-arena"
+          onClick={onPreviewArena}
+          disabled={pending !== null}
+        >
+          Preview arena
+        </button>
       </div>
     </main>
   );

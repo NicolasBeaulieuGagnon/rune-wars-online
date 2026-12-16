@@ -1,4 +1,5 @@
 import {
+  allPlayersLocked,
   codeParamsSchema,
   createLobbyBodySchema,
   joinLobbyBodySchema,
@@ -6,9 +7,12 @@ import {
   leaveLobbyResultSchema,
   lobbySchema,
   lobbySessionSchema,
+  selectCharacterBodySchema,
+  startMatchBodySchema,
 } from "@rune-wars/shared";
 import type { FastifyInstance, FastifyReply } from "fastify";
 import type { ZodError } from "zod";
+import type { MatchService } from "../match/match.service.ts";
 import {
   DisplayNameTakenError,
   LobbyFullError,
@@ -18,7 +22,11 @@ import {
 } from "./lobby.errors.ts";
 import type { LobbyService } from "./lobby.service.ts";
 
-export function registerLobbyRoutes(app: FastifyInstance, service: LobbyService): void {
+export function registerLobbyRoutes(
+  app: FastifyInstance,
+  service: LobbyService,
+  matches: MatchService,
+): void {
   app.post("/api/lobbies", async (request, reply) => {
     const body = readBody(reply, createLobbyBodySchema.safeParse(request.body));
     if (!body) return;
@@ -51,6 +59,38 @@ export function registerLobbyRoutes(app: FastifyInstance, service: LobbyService)
     try {
       const result = await service.leaveLobby(params.code, body.playerId);
       return reply.send(leaveLobbyResultSchema.parse(result));
+    } catch (error) {
+      if (sendLobbyError(reply, error)) return;
+      throw error;
+    }
+  });
+
+  app.post("/api/lobbies/:code/character", async (request, reply) => {
+    const params = readBody(reply, codeParamsSchema.safeParse(request.params));
+    if (!params) return;
+    const body = readBody(reply, selectCharacterBodySchema.safeParse(request.body));
+    if (!body) return;
+    try {
+      const lobby = await service.selectCharacter(params.code, body.playerId, body.characterId);
+      return reply.send(lobbySchema.parse(lobby));
+    } catch (error) {
+      if (sendLobbyError(reply, error)) return;
+      throw error;
+    }
+  });
+
+  app.post("/api/lobbies/:code/lock", async (request, reply) => {
+    const params = readBody(reply, codeParamsSchema.safeParse(request.params));
+    if (!params) return;
+    const body = readBody(reply, startMatchBodySchema.safeParse(request.body));
+    if (!body) return;
+    try {
+      const locked = await service.lockIn(params.code, body.playerId);
+      if (locked.status === "waiting" && allPlayersLocked(locked.players)) {
+        await matches.startWhenReady(params.code);
+      }
+      const lobby = await service.getLobby(params.code);
+      return reply.send(lobbySchema.parse(lobby));
     } catch (error) {
       if (sendLobbyError(reply, error)) return;
       throw error;

@@ -1,0 +1,517 @@
+{
+  "group_id": "8417be24-8022-4408-b7e6-0aad95bd76ae",
+  "states": [
+    {
+      "character": {
+        "id": "5cbb933c-8a7f-4076-a93f-42e0954ffd0a",
+        "name": "running",
+        "prompt": "Implement this character's other directions",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-11-26T04:20:12.247156+00:00"
+      },
+      "folder": "running",
+      "frames": {
+        "rotations": {
+          "south": "running/rotations/south.png",
+          "south-east": "running/rotations/south-east.png",
+          "east": "running/rotations/east.png",
+          "north-east": "running/rotations/north-east.png",
+          "north": "running/rotations/north.png",
+          "north-west": "running/rotations/north-west.png",
+          "west": "running/rotations/west.png",
+          "south-west": "running/rotations/south-west.png"
+        },
+        "animations": {
+          "Running": {
+            "south-west": [
+              "running/animations/Running/south-west/frame_000.png",
+              "running/animations/Running/south-west/frame_001.png",
+              "running/animations/Running/south-west/frame_002.png",
+              "running/animations/Running/south-west/frame_003.png",
+              "running/animations/Running/south-west/frame_004.png",
+              "running/animations/Running/south-west/frame_005.png"
+            ],
+            "south-east": [
+              "running/animations/Running/south-east/frame_000.png",
+              "running/animations/Running/south-east/frame_001.png",
+              "running/animations/Running/south-east/frame_002.png",
+              "running/animations/Running/south-east/frame_003.png",
+              "running/animations/Running/south-east/frame_004.png",
+              "running/animations/Running/south-east/frame_005.png"
+            ],
+            "east": [
+              "running/animations/Running/east/frame_000.png",
+              "running/animations/Running/east/frame_001.png",
+              "running/animations/Running/east/frame_002.png",
+              "running/animations/Running/east/frame_003.png",
+              "running/animations/Running/east/frame_004.png",
+              "running/animations/Running/east/frame_005.png"
+            ],
+            "north-west": [
+              "running/animations/Running/north-west/frame_000.png",
+              "running/animations/Running/north-west/frame_001.png",
+              "running/animations/Running/north-west/frame_002.png",
+              "running/animations/Running/north-west/frame_003.png",
+              "running/animations/Running/north-west/frame_004.png",
+              "running/animations/Running/north-west/frame_005.png"
+            ],
+            "north": [
+              "running/animations/Running/north/frame_000.png",
+              "running/animations/Running/north/frame_001.png",
+              "running/animations/Running/north/frame_002.png",
+              "running/animations/Running/north/frame_003.png",
+              "running/animations/Running/north/frame_004.png",
+              "running/animations/Running/north/frame_005.png"
+            ],
+            "west": [
+              "running/animations/Running/west/frame_000.png",
+              "running/animations/Running/west/frame_001.png",
+              "running/animations/Running/west/frame_002.png",
+              "running/animations/Running/west/frame_003.png",
+              "running/animations/Running/west/frame_004.png",
+              "running/animations/Running/west/frame_005.png"
+            ],
+            "south": [
+              "running/animations/Running/south/frame_000.png",
+              "running/animations/Running/south/frame_001.png",
+              "running/animations/Running/south/frame_002.png",
+              "running/animations/Running/south/frame_003.png",
+              "running/animations/Running/south/frame_004.png",
+              "running/animations/Running/south/frame_005.png"
+            ],
+            "north-east": [
+              "running/animations/Running/north-east/frame_000.png",
+              "running/animations/Running/north-east/frame_001.png",
+              "running/animations/Running/north-east/frame_002.png",
+              "running/animations/Running/north-east/frame_003.png",
+              "running/animations/Running/north-east/frame_004.png",
+              "running/animations/Running/north-east/frame_005.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "2cc25b16-ff22-448f-8a5a-ec6747ed5b40",
+        "name": "pushing, palm outwar",
+        "prompt": "Implement this character's other directions",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-11-26T04:23:55.164753+00:00"
+      },
+      "folder": "pushing_palm_outwar",
+      "frames": {
+        "rotations": {
+          "south": "pushing_palm_outwar/rotations/south.png",
+          "south-east": "pushing_palm_outwar/rotations/south-east.png",
+          "east": "pushing_palm_outwar/rotations/east.png",
+          "north-east": "pushing_palm_outwar/rotations/north-east.png",
+          "north": "pushing_palm_outwar/rotations/north.png",
+          "north-west": "pushing_palm_outwar/rotations/north-west.png",
+          "west": "pushing_palm_outwar/rotations/west.png",
+          "south-west": "pushing_palm_outwar/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "08f66e1d-92ed-405e-8616-d3efde39fa7a",
+        "name": "getting pushed",
+        "prompt": "Implement this character's other directions",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-11-26T04:26:26.032386+00:00"
+      },
+      "folder": "getting_pushed",
+      "frames": {
+        "rotations": {
+          "south": "getting_pushed/rotations/south.png",
+          "south-east": "getting_pushed/rotations/south-east.png",
+          "east": "getting_pushed/rotations/east.png",
+          "north-east": "getting_pushed/rotations/north-east.png",
+          "north": "getting_pushed/rotations/north.png",
+          "north-west": "getting_pushed/rotations/north-west.png",
+          "west": "getting_pushed/rotations/west.png",
+          "south-west": "getting_pushed/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "325b1f8a-5c20-4a1c-8357-60c6551d714a",
+        "name": "getting hit",
+        "prompt": "Implement this character's other directions",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-11-26T04:26:36.083689+00:00"
+      },
+      "folder": "getting_hit",
+      "frames": {
+        "rotations": {
+          "south": "getting_hit/rotations/south.png",
+          "south-east": "getting_hit/rotations/south-east.png",
+          "east": "getting_hit/rotations/east.png",
+          "north-east": "getting_hit/rotations/north-east.png",
+          "north": "getting_hit/rotations/north.png",
+          "north-west": "getting_hit/rotations/north-west.png",
+          "west": "getting_hit/rotations/west.png",
+          "south-west": "getting_hit/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "3ad1e239-9c6d-4378-8af8-1adb6d547ea9",
+        "name": "idle",
+        "prompt": "Implement this character's other directions",
+        "size": {
+          "width": 128,
+          "height": 128
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-11-27T03:07:57.844880+00:00"
+      },
+      "folder": "idle",
+      "frames": {
+        "rotations": {
+          "south": "idle/rotations/south.png",
+          "south-east": "idle/rotations/south-east.png",
+          "east": "idle/rotations/east.png",
+          "north-east": "idle/rotations/north-east.png",
+          "north": "idle/rotations/north.png",
+          "north-west": "idle/rotations/north-west.png",
+          "west": "idle/rotations/west.png",
+          "south-west": "idle/rotations/south-west.png"
+        },
+        "animations": {
+          "The_character_maintains_a_calm_idle_stance_with_a": {
+            "south-west": [
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south-west/frame_000.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south-west/frame_001.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south-west/frame_002.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south-west/frame_003.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south-west/frame_004.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south-west/frame_005.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south-west/frame_006.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south-west/frame_007.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south-west/frame_008.png"
+            ],
+            "north": [
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north/frame_000.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north/frame_001.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north/frame_002.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north/frame_003.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north/frame_004.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north/frame_005.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north/frame_006.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north/frame_007.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north/frame_008.png"
+            ],
+            "east": [
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/east/frame_000.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/east/frame_001.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/east/frame_002.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/east/frame_003.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/east/frame_004.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/east/frame_005.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/east/frame_006.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/east/frame_007.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/east/frame_008.png"
+            ],
+            "south": [
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south/frame_000.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south/frame_001.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south/frame_002.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south/frame_003.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south/frame_004.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south/frame_005.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south/frame_006.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south/frame_007.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south/frame_008.png"
+            ],
+            "north-east": [
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north-east/frame_000.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north-east/frame_001.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north-east/frame_002.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north-east/frame_003.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north-east/frame_004.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north-east/frame_005.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north-east/frame_006.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north-east/frame_007.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north-east/frame_008.png"
+            ],
+            "west": [
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/west/frame_000.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/west/frame_001.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/west/frame_002.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/west/frame_003.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/west/frame_004.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/west/frame_005.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/west/frame_006.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/west/frame_007.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/west/frame_008.png"
+            ],
+            "south-east": [
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south-east/frame_000.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south-east/frame_001.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south-east/frame_002.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south-east/frame_003.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south-east/frame_004.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south-east/frame_005.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south-east/frame_006.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south-east/frame_007.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/south-east/frame_008.png"
+            ],
+            "north-west": [
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north-west/frame_000.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north-west/frame_001.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north-west/frame_002.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north-west/frame_003.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north-west/frame_004.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north-west/frame_005.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north-west/frame_006.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north-west/frame_007.png",
+              "idle/animations/The_character_maintains_a_calm_idle_stance_with_a/north-west/frame_008.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "6692c311-bc47-439c-8fbf-fe3fbe1974e6",
+        "name": "swinging the scythe,",
+        "prompt": "Implement this character's other directions",
+        "size": {
+          "width": 128,
+          "height": 128
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-11-27T03:11:07.073445+00:00"
+      },
+      "folder": "swinging_the_scythe",
+      "frames": {
+        "rotations": {
+          "south": "swinging_the_scythe/rotations/south.png",
+          "south-east": "swinging_the_scythe/rotations/south-east.png",
+          "east": "swinging_the_scythe/rotations/east.png",
+          "north-east": "swinging_the_scythe/rotations/north-east.png",
+          "north": "swinging_the_scythe/rotations/north.png",
+          "north-west": "swinging_the_scythe/rotations/north-west.png",
+          "west": "swinging_the_scythe/rotations/west.png",
+          "south-west": "swinging_the_scythe/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "70cf8dbd-9102-402e-811c-1b1459e16b99",
+        "name": "resting, laying down",
+        "prompt": "Implement this character's other directions",
+        "size": {
+          "width": 128,
+          "height": 128
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-11-27T03:53:41.290073+00:00"
+      },
+      "folder": "resting_laying_down",
+      "frames": {
+        "rotations": {
+          "south": "resting_laying_down/rotations/south.png",
+          "south-east": "resting_laying_down/rotations/south-east.png",
+          "east": "resting_laying_down/rotations/east.png",
+          "north-east": "resting_laying_down/rotations/north-east.png",
+          "north": "resting_laying_down/rotations/north.png",
+          "north-west": "resting_laying_down/rotations/north-west.png",
+          "west": "resting_laying_down/rotations/west.png",
+          "south-west": "resting_laying_down/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "6830a11f-d4aa-4409-a5aa-2e71c4c437fb",
+        "name": "battle idle stance",
+        "prompt": "Implement this character's other directions",
+        "size": {
+          "width": 128,
+          "height": 128
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-11-27T03:57:49.311563+00:00"
+      },
+      "folder": "battle_idle_stance",
+      "frames": {
+        "rotations": {
+          "south": "battle_idle_stance/rotations/south.png",
+          "south-east": "battle_idle_stance/rotations/south-east.png",
+          "east": "battle_idle_stance/rotations/east.png",
+          "north-east": "battle_idle_stance/rotations/north-east.png",
+          "north": "battle_idle_stance/rotations/north.png",
+          "north-west": "battle_idle_stance/rotations/north-west.png",
+          "west": "battle_idle_stance/rotations/west.png",
+          "south-west": "battle_idle_stance/rotations/south-west.png"
+        },
+        "animations": {
+          "Idle_with_sycthe_in_both_hands_minimal_sway_slight": {
+            "north-west": [
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north-west/frame_000.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north-west/frame_001.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north-west/frame_002.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north-west/frame_003.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north-west/frame_004.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north-west/frame_005.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north-west/frame_006.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north-west/frame_007.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north-west/frame_008.png"
+            ],
+            "south-east": [
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south-east/frame_000.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south-east/frame_001.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south-east/frame_002.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south-east/frame_003.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south-east/frame_004.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south-east/frame_005.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south-east/frame_006.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south-east/frame_007.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south-east/frame_008.png"
+            ],
+            "east": [
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/east/frame_000.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/east/frame_001.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/east/frame_002.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/east/frame_003.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/east/frame_004.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/east/frame_005.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/east/frame_006.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/east/frame_007.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/east/frame_008.png"
+            ],
+            "south-west": [
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south-west/frame_000.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south-west/frame_001.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south-west/frame_002.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south-west/frame_003.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south-west/frame_004.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south-west/frame_005.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south-west/frame_006.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south-west/frame_007.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south-west/frame_008.png"
+            ],
+            "north": [
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north/frame_000.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north/frame_001.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north/frame_002.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north/frame_003.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north/frame_004.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north/frame_005.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north/frame_006.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north/frame_007.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north/frame_008.png"
+            ],
+            "south": [
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south/frame_000.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south/frame_001.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south/frame_002.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south/frame_003.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south/frame_004.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south/frame_005.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south/frame_006.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south/frame_007.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/south/frame_008.png"
+            ],
+            "west": [
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/west/frame_000.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/west/frame_001.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/west/frame_002.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/west/frame_003.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/west/frame_004.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/west/frame_005.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/west/frame_006.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/west/frame_007.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/west/frame_008.png"
+            ],
+            "north-east": [
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north-east/frame_000.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north-east/frame_001.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north-east/frame_002.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north-east/frame_003.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north-east/frame_004.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north-east/frame_005.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north-east/frame_006.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north-east/frame_007.png",
+              "battle_idle_stance/animations/Idle_with_sycthe_in_both_hands_minimal_sway_slight/north-east/frame_008.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "46462d2a-20ad-474d-a178-b1abf9f681b0",
+        "name": "Swing Sycthe",
+        "prompt": "Implement this character's other directions, holding a scythe",
+        "size": {
+          "width": 128,
+          "height": 128
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-11-27T04:13:26.116404+00:00"
+      },
+      "folder": "Swing_Sycthe",
+      "frames": {
+        "rotations": {
+          "south": "Swing_Sycthe/rotations/south.png",
+          "south-east": "Swing_Sycthe/rotations/south-east.png",
+          "east": "Swing_Sycthe/rotations/east.png",
+          "north-east": "Swing_Sycthe/rotations/north-east.png",
+          "north": "Swing_Sycthe/rotations/north.png",
+          "north-west": "Swing_Sycthe/rotations/north-west.png",
+          "west": "Swing_Sycthe/rotations/west.png",
+          "south-west": "Swing_Sycthe/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-11-27T16:31:26.237763"
+}

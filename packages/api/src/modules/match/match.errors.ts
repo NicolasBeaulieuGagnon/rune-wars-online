@@ -5,6 +5,13 @@ export class MatchNotFoundError extends Error {
   }
 }
 
+export class MatchStillRunningError extends Error {
+  constructor() {
+    super("The match is still being played");
+    this.name = "MatchStillRunningError";
+  }
+}
+
 export class MatchAlreadyStartedError extends Error {
   constructor() {
     super("This lobby already has a match");
@@ -21,7 +28,7 @@ export class NotHostError extends Error {
 
 export class NotEnoughPlayersError extends Error {
   constructor() {
-    super("Need at least two fighters to start");
+    super("This table cannot start a match");
     this.name = "NotEnoughPlayersError";
   }
 }

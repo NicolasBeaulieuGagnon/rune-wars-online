@@ -1,0 +1,352 @@
+{
+  "group_id": "5a8c3e8c-fcd2-4026-a06c-0bf720175734",
+  "states": [
+    {
+      "character": {
+        "id": "8c5d266b-f788-4e0f-a675-907e388f214c",
+        "name": "idle. hammer in his",
+        "prompt": "Smith character with firey giant hammer held in his hands and steampunk goggles.",
+        "size": {
+          "width": 128,
+          "height": 128
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-11-27T19:24:12.582846+00:00"
+      },
+      "folder": "idle._hammer_in_his",
+      "frames": {
+        "rotations": {
+          "south": "idle._hammer_in_his/rotations/south.png",
+          "south-east": "idle._hammer_in_his/rotations/south-east.png",
+          "east": "idle._hammer_in_his/rotations/east.png",
+          "north-east": "idle._hammer_in_his/rotations/north-east.png",
+          "north": "idle._hammer_in_his/rotations/north.png",
+          "north-west": "idle._hammer_in_his/rotations/north-west.png",
+          "west": "idle._hammer_in_his/rotations/west.png",
+          "south-west": "idle._hammer_in_his/rotations/south-west.png"
+        },
+        "animations": {
+          "idle_very_slight_movement": {
+            "north": [
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north/frame_000.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north/frame_001.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north/frame_002.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north/frame_003.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north/frame_004.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north/frame_005.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north/frame_006.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north/frame_007.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north/frame_008.png"
+            ],
+            "south": [
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south/frame_000.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south/frame_001.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south/frame_002.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south/frame_003.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south/frame_004.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south/frame_005.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south/frame_006.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south/frame_007.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south/frame_008.png"
+            ],
+            "north-west": [
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north-west/frame_000.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north-west/frame_001.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north-west/frame_002.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north-west/frame_003.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north-west/frame_004.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north-west/frame_005.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north-west/frame_006.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north-west/frame_007.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north-west/frame_008.png"
+            ],
+            "south-east": [
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south-east/frame_000.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south-east/frame_001.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south-east/frame_002.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south-east/frame_003.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south-east/frame_004.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south-east/frame_005.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south-east/frame_006.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south-east/frame_007.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south-east/frame_008.png"
+            ],
+            "south-west": [
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south-west/frame_000.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south-west/frame_001.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south-west/frame_002.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south-west/frame_003.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south-west/frame_004.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south-west/frame_005.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south-west/frame_006.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south-west/frame_007.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/south-west/frame_008.png"
+            ],
+            "east": [
+              "idle._hammer_in_his/animations/idle_very_slight_movement/east/frame_000.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/east/frame_001.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/east/frame_002.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/east/frame_003.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/east/frame_004.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/east/frame_005.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/east/frame_006.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/east/frame_007.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/east/frame_008.png"
+            ],
+            "north-east": [
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north-east/frame_000.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north-east/frame_001.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north-east/frame_002.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north-east/frame_003.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north-east/frame_004.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north-east/frame_005.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north-east/frame_006.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north-east/frame_007.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/north-east/frame_008.png"
+            ],
+            "west": [
+              "idle._hammer_in_his/animations/idle_very_slight_movement/west/frame_000.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/west/frame_001.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/west/frame_002.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/west/frame_003.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/west/frame_004.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/west/frame_005.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/west/frame_006.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/west/frame_007.png",
+              "idle._hammer_in_his/animations/idle_very_slight_movement/west/frame_008.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "b46eaa4a-f29c-4e35-b306-ccdb495c40d8",
+        "name": "Swing Hammer",
+        "prompt": "Smith character with firey giant hammer held in his hands and steampunk goggles.",
+        "size": {
+          "width": 128,
+          "height": 128
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-11-27T19:29:41.989545+00:00"
+      },
+      "folder": "Swing_Hammer",
+      "frames": {
+        "rotations": {
+          "south": "Swing_Hammer/rotations/south.png",
+          "south-east": "Swing_Hammer/rotations/south-east.png",
+          "east": "Swing_Hammer/rotations/east.png",
+          "north-east": "Swing_Hammer/rotations/north-east.png",
+          "north": "Swing_Hammer/rotations/north.png",
+          "north-west": "Swing_Hammer/rotations/north-west.png",
+          "west": "Swing_Hammer/rotations/west.png",
+          "south-west": "Swing_Hammer/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "67053ff6-d7da-4206-aff5-ba9a57758a27",
+        "name": "getting hit",
+        "prompt": "Smith character with firey giant hammer held in his hands and steampunk goggles.",
+        "size": {
+          "width": 128,
+          "height": 128
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-11-27T19:29:54.984257+00:00"
+      },
+      "folder": "getting_hit",
+      "frames": {
+        "rotations": {
+          "south": "getting_hit/rotations/south.png",
+          "south-east": "getting_hit/rotations/south-east.png",
+          "east": "getting_hit/rotations/east.png",
+          "north-east": "getting_hit/rotations/north-east.png",
+          "north": "getting_hit/rotations/north.png",
+          "north-west": "getting_hit/rotations/north-west.png",
+          "west": "getting_hit/rotations/west.png",
+          "south-west": "getting_hit/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "5c9b591d-a6aa-46b8-a5a0-d04579fec057",
+        "name": "getting pushed",
+        "prompt": "Smith character with firey giant hammer held in his hands and steampunk goggles.",
+        "size": {
+          "width": 128,
+          "height": 128
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-11-27T19:30:03.792369+00:00"
+      },
+      "folder": "getting_pushed",
+      "frames": {
+        "rotations": {
+          "south": "getting_pushed/rotations/south.png",
+          "south-east": "getting_pushed/rotations/south-east.png",
+          "east": "getting_pushed/rotations/east.png",
+          "north-east": "getting_pushed/rotations/north-east.png",
+          "north": "getting_pushed/rotations/north.png",
+          "north-west": "getting_pushed/rotations/north-west.png",
+          "west": "getting_pushed/rotations/west.png",
+          "south-west": "getting_pushed/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "c9905223-5ac8-4d63-b827-6619e67ed2f4",
+        "name": "pushing, palm outwar",
+        "prompt": "Smith character with firey giant hammer held in his hands and steampunk goggles.",
+        "size": {
+          "width": 128,
+          "height": 128
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-11-27T19:39:27.258529+00:00"
+      },
+      "folder": "pushing_palm_outwar",
+      "frames": {
+        "rotations": {
+          "south": "pushing_palm_outwar/rotations/south.png",
+          "south-east": "pushing_palm_outwar/rotations/south-east.png",
+          "east": "pushing_palm_outwar/rotations/east.png",
+          "north-east": "pushing_palm_outwar/rotations/north-east.png",
+          "north": "pushing_palm_outwar/rotations/north.png",
+          "north-west": "pushing_palm_outwar/rotations/north-west.png",
+          "west": "pushing_palm_outwar/rotations/west.png",
+          "south-west": "pushing_palm_outwar/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "3fef5338-bc6d-43ef-a4e2-7444d3445cb1",
+        "name": "running",
+        "prompt": "Smith character with firey giant hammer held in his hands and steampunk goggles.",
+        "size": {
+          "width": 128,
+          "height": 128
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-11-27T19:39:34.270515+00:00"
+      },
+      "folder": "running",
+      "frames": {
+        "rotations": {
+          "south": "running/rotations/south.png",
+          "south-east": "running/rotations/south-east.png",
+          "east": "running/rotations/east.png",
+          "north-east": "running/rotations/north-east.png",
+          "north": "running/rotations/north.png",
+          "north-west": "running/rotations/north-west.png",
+          "west": "running/rotations/west.png",
+          "south-west": "running/rotations/south-west.png"
+        },
+        "animations": {
+          "The_character_enters_a_rhythmic_running_cycle_shif": {
+            "north-east": [
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/north-east/frame_000.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/north-east/frame_001.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/north-east/frame_002.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/north-east/frame_003.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/north-east/frame_004.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/north-east/frame_005.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/north-east/frame_006.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/north-east/frame_007.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/north-east/frame_008.png"
+            ],
+            "east": [
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/east/frame_000.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/east/frame_001.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/east/frame_002.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/east/frame_003.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/east/frame_004.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/east/frame_005.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/east/frame_006.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/east/frame_007.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/east/frame_008.png"
+            ],
+            "south-west": [
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south-west/frame_000.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south-west/frame_001.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south-west/frame_002.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south-west/frame_003.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south-west/frame_004.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south-west/frame_005.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south-west/frame_006.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south-west/frame_007.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south-west/frame_008.png"
+            ],
+            "north-west": [
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/north-west/frame_000.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/north-west/frame_001.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/north-west/frame_002.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/north-west/frame_003.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/north-west/frame_004.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/north-west/frame_005.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/north-west/frame_006.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/north-west/frame_007.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/north-west/frame_008.png"
+            ],
+            "south-east": [
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south-east/frame_000.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south-east/frame_001.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south-east/frame_002.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south-east/frame_003.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south-east/frame_004.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south-east/frame_005.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south-east/frame_006.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south-east/frame_007.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south-east/frame_008.png"
+            ],
+            "west": [
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/west/frame_000.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/west/frame_001.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/west/frame_002.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/west/frame_003.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/west/frame_004.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/west/frame_005.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/west/frame_006.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/west/frame_007.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/west/frame_008.png"
+            ],
+            "south": [
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south/frame_000.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south/frame_001.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south/frame_002.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south/frame_003.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south/frame_004.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south/frame_005.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south/frame_006.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south/frame_007.png",
+              "running/animations/The_character_enters_a_rhythmic_running_cycle_shif/south/frame_008.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-11-27T21:01:18.875995"
+}

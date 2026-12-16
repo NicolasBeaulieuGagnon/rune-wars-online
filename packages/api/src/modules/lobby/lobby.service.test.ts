@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { Lobby, LobbySession } from "@rune-wars/shared";
+import type { CharacterId, Lobby, LobbySession } from "@rune-wars/shared";
 import {
   DisplayNameTakenError,
   LobbyFullError,
@@ -23,6 +23,8 @@ class MemoryLobbyRepository implements LobbyRepository {
       id: `${input.code}-seat-${input.seat}`,
       displayName: input.displayName,
       seat: input.seat,
+      lockedIn: false,
+      characterId: "farmer" as const,
     };
     const lobby: Lobby = {
       id: input.code,
@@ -48,7 +50,13 @@ class MemoryLobbyRepository implements LobbyRepository {
     const existing = this.lobbies.get(code);
     if (!existing) throw new LobbyNotFoundError();
     const seat = chooseSeat(existing);
-    const player = { id: `${code}-seat-${seat}`, displayName, seat };
+    const player = {
+      id: `${code}-seat-${seat}`,
+      displayName,
+      seat,
+      lockedIn: false,
+      characterId: "farmer" as const,
+    };
     const lobby: Lobby = {
       ...existing,
       version: existing.version + 1,
@@ -77,6 +85,41 @@ class MemoryLobbyRepository implements LobbyRepository {
     };
     this.lobbies.set(code, lobby);
     return { closed: false, lobby };
+  }
+
+  async setLockedIn(code: string, playerId: string): Promise<Lobby> {
+    const existing = this.lobbies.get(code);
+    if (!existing) throw new LobbyNotFoundError();
+    const player = existing.players.find((candidate) => candidate.id === playerId);
+    if (!player) throw new PlayerNotSeatedError();
+    if (existing.status !== "waiting" || player.lockedIn) return existing;
+    const lobby: Lobby = {
+      ...existing,
+      version: existing.version + 1,
+      players: existing.players.map((candidate) =>
+        candidate.id === playerId ? { ...candidate, lockedIn: true } : candidate,
+      ),
+    };
+    this.lobbies.set(code, lobby);
+    return lobby;
+  }
+
+  async setCharacterId(code: string, playerId: string, characterId: CharacterId): Promise<Lobby> {
+    const existing = this.lobbies.get(code);
+    if (!existing) throw new LobbyNotFoundError();
+    const player = existing.players.find((candidate) => candidate.id === playerId);
+    if (!player) throw new PlayerNotSeatedError();
+    if (existing.status !== "waiting" || player.lockedIn) return existing;
+    if (player.characterId === characterId) return existing;
+    const lobby: Lobby = {
+      ...existing,
+      version: existing.version + 1,
+      players: existing.players.map((candidate) =>
+        candidate.id === playerId ? { ...candidate, characterId } : candidate,
+      ),
+    };
+    this.lobbies.set(code, lobby);
+    return lobby;
   }
 }
 
@@ -171,6 +214,21 @@ describe("lobby service", () => {
     const created = await service.createLobby("Ada");
     await assert.rejects(() => service.leaveLobby(created.lobby.code, "missing"), PlayerNotSeatedError);
     assert.equal((await repository.findByCode(created.lobby.code))?.players.length, 1);
+  });
+
+  it("locks a seated player in once, without bumping the version again", async () => {
+    const published: Array<{ code: string; version: number }> = [];
+    const service = new LobbyService(new MemoryLobbyRepository(), recordingEvents(published), {
+      error() {},
+    });
+    const created = await service.createLobby("Ada");
+    const locked = await service.lockIn(created.lobby.code, created.player.id);
+    assert.equal(locked.players[0]?.lockedIn, true);
+    assert.equal(locked.version, 2);
+    const again = await service.lockIn(created.lobby.code, created.player.id);
+    assert.equal(again.version, 2);
+    assert.equal(again.players[0]?.lockedIn, true);
+    await assert.rejects(() => service.lockIn(created.lobby.code, "missing"), PlayerNotSeatedError);
   });
 
   it("still returns the lobby when the publish fails", async () => {

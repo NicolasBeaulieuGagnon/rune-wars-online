@@ -1,0 +1,1 @@
+ALTER TABLE "Player" ADD COLUMN "lockedIn" BOOLEAN NOT NULL DEFAULT false;

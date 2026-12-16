@@ -48,6 +48,10 @@ export function closesLobby(playerCount: number): boolean {
   return playerCount <= 1;
 }
 
+export function allPlayersLocked(players: readonly { lockedIn: boolean }[]): boolean {
+  return players.length > 0 && players.every((player) => player.lockedIn);
+}
+
 export function nextOpenSeat(takenSeats: readonly number[], maxPlayers = MAX_PLAYERS): number | null {
   for (let seat = 0; seat < maxPlayers; seat += 1) {
     if (!takenSeats.includes(seat)) return seat;

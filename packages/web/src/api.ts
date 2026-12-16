@@ -3,11 +3,12 @@ import {
   lobbySchema,
   lobbySessionSchema,
   matchSchema,
+  type CharacterId,
   type LeaveLobbyResult,
   type Lobby,
   type LobbySession,
   type Match,
-  type MatchAction,
+  type PlannedAction,
 } from "@rune-wars/shared";
 
 export class ApiError extends Error {
@@ -38,6 +39,24 @@ export function getLobby(code: string): Promise<Lobby> {
   return request(`/api/lobbies/${encodeURIComponent(code)}`, lobbySchema);
 }
 
+export function lockLobby(code: string, playerId: string): Promise<Lobby> {
+  return request(`/api/lobbies/${encodeURIComponent(code)}/lock`, lobbySchema, {
+    method: "POST",
+    body: JSON.stringify({ playerId }),
+  });
+}
+
+export function selectLobbyCharacter(
+  code: string,
+  playerId: string,
+  characterId: CharacterId,
+): Promise<Lobby> {
+  return request(`/api/lobbies/${encodeURIComponent(code)}/character`, lobbySchema, {
+    method: "POST",
+    body: JSON.stringify({ playerId, characterId }),
+  });
+}
+
 export function leaveLobby(code: string, playerId: string): Promise<LeaveLobbyResult> {
   return request(`/api/lobbies/${encodeURIComponent(code)}/leave`, leaveLobbyResultSchema, {
     method: "POST",
@@ -52,18 +71,43 @@ export function startMatch(code: string, playerId: string): Promise<Match> {
   });
 }
 
-export function getMatch(code: string): Promise<Match> {
-  return request(`/api/lobbies/${encodeURIComponent(code)}/match`, matchSchema);
+export function getMatch(code: string, playerId: string): Promise<Match> {
+  const query = new URLSearchParams({ playerId });
+  return request(
+    `/api/lobbies/${encodeURIComponent(code)}/match?${query.toString()}`,
+    matchSchema,
+  );
 }
 
-export function submitMatchAction(
+export function saveMatchPlan(
   code: string,
   playerId: string,
-  action: MatchAction,
+  patch: { beat1?: PlannedAction | null; beat2?: PlannedAction | null },
 ): Promise<Match> {
-  return request(`/api/lobbies/${encodeURIComponent(code)}/match/actions`, matchSchema, {
+  return request(`/api/lobbies/${encodeURIComponent(code)}/match/plan`, matchSchema, {
+    method: "PUT",
+    body: JSON.stringify({ playerId, ...patch }),
+  });
+}
+
+export function returnToLobby(code: string, playerId: string): Promise<Lobby> {
+  return request(`/api/lobbies/${encodeURIComponent(code)}/return`, lobbySchema, {
     method: "POST",
-    body: JSON.stringify({ playerId, action }),
+    body: JSON.stringify({ playerId }),
+  });
+}
+
+export function rematchMatch(code: string, playerId: string): Promise<Match> {
+  return request(`/api/lobbies/${encodeURIComponent(code)}/rematch`, matchSchema, {
+    method: "POST",
+    body: JSON.stringify({ playerId }),
+  });
+}
+
+export function lockMatchPlan(code: string, playerId: string): Promise<Match> {
+  return request(`/api/lobbies/${encodeURIComponent(code)}/match/lock`, matchSchema, {
+    method: "POST",
+    body: JSON.stringify({ playerId }),
   });
 }
 
