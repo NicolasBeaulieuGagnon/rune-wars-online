@@ -46,3 +46,12 @@ export async function buildApp(env: Env = loadEnv()) {
 
   return app;
 }
+
+const app = await buildApp();
+await app.ready();
+
+export { app };
+
+// Vercel only accepts a Node request function or an http.Server.
+// The Fastify instance has listen(), but it is not that server.
+export default app.server;

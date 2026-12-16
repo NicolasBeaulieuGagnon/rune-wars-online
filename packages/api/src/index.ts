@@ -1,11 +1,6 @@
-import { buildApp } from "./app.ts";
+import { app } from "./app.ts";
 import { loadEnv } from "./env.ts";
 import { prisma } from "./lib/prisma.ts";
-
-const app = await buildApp();
-await app.ready();
-
-export default app;
 
 if (!process.env.VERCEL) {
   const env = loadEnv();
